@@ -2,11 +2,15 @@ import urllib.request
 import json
 from datetime import datetime
 
+import os
+
 # -----------------------------------------------------------------------------
 # 설정 / Configuration
 # -----------------------------------------------------------------------------
-TELEGRAM_BOT_TOKEN = '8242856381:AAEYeulXWV4sKzcahZNs928PO6odou77hDc'
-TELEGRAM_CHAT_ID = '8746630226'
+# GitHub Secrets 또는 환경 변수에서 정보를 가져옵니다. 
+# 만약 환경 변수가 없으면 기존의 하드코딩된 값을 기본값으로 사용합니다.
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '8242856381:AAEYeulXWV4sKzcahZNs928PO6odou77hDc')
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '8746630226')
 
 def get_today_menu():
     """스크래핑한 오늘자 식단 데이터를 반환합니다."""
